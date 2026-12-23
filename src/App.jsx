@@ -556,7 +556,7 @@ export default function Portfolio() {
             {/* Project Filter Controls */}
             <div className="flex justify-center mb-8 sm:mb-12">
               <div className="flex gap-2 sm:gap-4 flex-wrap justify-center px-2">
-                {["All", "Individual", "Research", "Group", "Open Source"].map((filter) => (
+                {["All", "Individual", "Group", "Research", "Open Source"].map((filter) => (
                   <button
                     key={filter}
                     onClick={() => setProjectFilter(filter)}

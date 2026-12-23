@@ -390,13 +390,13 @@ export default function Portfolio() {
         {/* HERO SECTION */}
         <section
           id="about"
-          className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden"
+          className="min-h-screen flex items-center justify-center px-4 py-10 md:py-0 relative overflow-hidden"
         >
           {/* Subtle grid overlay */}
           <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none"></div>
 
           <div className="max-w-6xl mx-auto w-full z-10">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
 
               {/* Profile Image with Circular Cyber Border */}
               <motion.div
@@ -415,7 +415,7 @@ export default function Portfolio() {
                     <img
                       src="/image.png"
                       alt="Profile"
-                      className="w-full h-full object-cover rounded-full grayscale hover:grayscale-0 transition-all duration-500"
+                      className="w-full h-full object-cover rounded-full md:grayscale md:hover:grayscale-0 transition-all duration-500"
                     />
                   </div>
                 </div>
@@ -466,7 +466,7 @@ export default function Portfolio() {
                       </a>
                     ))}
                     <a
-                      href="https://medium.com/@bhagyasandakelum"
+                      href="https://medium.com/@bhaggyasandakelum"
                       target="_blank"
                       rel="noopener noreferrer"
                       title="Medium – Personal Articles"
@@ -493,7 +493,7 @@ export default function Portfolio() {
                       <span>Contact Me</span>
                     </button>
                     <a
-                      href="https://drive.google.com/file/d/1Md1bVV6XdaCQzzZLLza8BL4ylpVJLjW8/view?usp=sharing"
+                      href="https://drive.google.com/file/d/1roIPz5OjTOPclAwTWbF3FD-j0Jvzigb0/view?usp=sharing"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-5 sm:px-6 py-2.5 sm:py-3 bg-cyan-600/10 border border-cyan-500 text-cyan-400 font-mono text-xs sm:text-sm rounded-lg hover:bg-cyan-500 hover:text-black transition-all duration-300 flex items-center justify-center gap-2 group shadow-sm"
@@ -523,16 +523,20 @@ export default function Portfolio() {
                 <span>JavaScript</span> <Zap size={16} className="text-blue-500" />
                 <span>Java</span> <Zap size={16} className="text-blue-500" />
                 <span>PHP</span> <Zap size={16} className="text-blue-500" />
+                <span>Docker</span> <Zap size={16} className="text-blue-500" />
+                <span>AWS</span> <Zap size={16} className="text-blue-500" />
+                <span>GitHub</span> <Zap size={16} className="text-blue-500" />
                 <span>CSS</span> <Zap size={16} className="text-blue-500" />
                 <span>TailwindCSS</span> <Zap size={16} className="text-blue-500" />
                 <span>React</span> <Zap size={16} className="text-blue-500" />
-                <span>Next</span> <Zap size={16} className="text-blue-500" />
+                <span>NextJS</span> <Zap size={16} className="text-blue-500" />
                 <span>NodeJS</span> <Zap size={16} className="text-blue-500" />
+                <span>React-Native</span> <Zap size={16} className="text-blue-500" />
+                <span>NestJS</span> <Zap size={16} className="text-blue-500" />
                 <span>MongoDB</span> <Zap size={16} className="text-blue-500" />
                 <span>MySQL</span> <Zap size={16} className="text-blue-500" />
-                <span>Docker</span> <Zap size={16} className="text-blue-500" />
-                <span>GitHub</span> <Zap size={16} className="text-blue-500" />
                 <span>Postman</span> <Zap size={16} className="text-blue-500" />
+                <span>FIGMA</span> <Zap size={16} className="text-blue-500" />
                 <span>SQLite</span> <Zap size={16} className="text-blue-500" />
               </div>
             ))}
@@ -552,7 +556,7 @@ export default function Portfolio() {
             {/* Project Filter Controls */}
             <div className="flex justify-center mb-8 sm:mb-12">
               <div className="flex gap-2 sm:gap-4 flex-wrap justify-center px-2">
-                {["All", "Individual", "Research", "Group", "Open Source"].map((filter) => (
+                {["All", "Individual", "Group", "Research", "Open Source"].map((filter) => (
                   <button
                     key={filter}
                     onClick={() => setProjectFilter(filter)}
@@ -570,7 +574,7 @@ export default function Portfolio() {
             <motion.div
               layout
               ref={scrollContainerRef}
-              className={`flex overflow-x-auto gap-8 pb-4 px-4 snap-x snap-mandatory scrollbar-hide ${projectFilter === "Open Source" ? "justify-center items-center overflow-hidden" : ""}`}
+              className={`flex overflow-x-auto gap-4 sm:gap-8 pb-4 px-1 sm:px-4 snap-x snap-mandatory scrollbar-hide ${projectFilter === "Open Source" ? "justify-center items-center overflow-hidden" : ""}`}
               style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
             >
               {projectFilter === "Open Source" ? (
@@ -602,7 +606,7 @@ export default function Portfolio() {
                     screenshots: ["/runsheet.png"],
                     tech: ["Next.js", "TailwindCSS", "Node.js", "Supabase", "Prisma"],
                     github: "https://github.com/bhagyasandakelum/runsheet",
-                    link: "https://run-sheet-eight.vercel.app/",
+                    link: "https://runsheet-event.vercel.app/",
                     image: "/runsheet.png",
                     status: "LIVE",
                     category: "Individual",
@@ -1151,7 +1155,7 @@ export default function Portfolio() {
                 <CyberBLogo size={80} />
               </div>
 
-              <h2 className="text-4xl md:text-6xl font-bold text-white tracking-tight text-center mb-4">
+              <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white tracking-tight text-center mb-4">
                 Let's <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Connect</span>
               </h2>
               <p className="text-gray-400 text-center max-w-xl leading-relaxed text-sm md:text-base">
@@ -1170,8 +1174,8 @@ export default function Portfolio() {
               transition={{ duration: 0.5, delay: 0.35 }}
               className="flex items-center justify-center gap-2"
             >
-              <div className="h-px flex-1 max-w-24 bg-gradient-to-r from-transparent to-gray-800" />
-              <div className="flex gap-3 px-4">
+              <div className="hidden sm:block h-px flex-1 max-w-24 bg-gradient-to-r from-transparent to-gray-800" />
+              <div className="flex flex-wrap justify-center gap-3 px-2 sm:px-4">
                 {[
                   { icon: Mail, href: "mailto:bhagyasandakelum02@gmail.com", label: "Email" },
                   { icon: Github, href: "https://github.com/bhagyasandakelum", label: "GitHub" },
@@ -1192,7 +1196,7 @@ export default function Portfolio() {
                   </a>
                 ))}
               </div>
-              <div className="h-px flex-1 max-w-24 bg-gradient-to-l from-transparent to-gray-800" />
+              <div className="hidden sm:block h-px flex-1 max-w-24 bg-gradient-to-l from-transparent to-gray-800" />
             </motion.div>
           </div>
         </section>

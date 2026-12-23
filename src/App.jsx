@@ -191,6 +191,15 @@ export default function Portfolio() {
 
   const certificates = [
     {
+      name: "AWS Certified Cloud Practitioner",
+      issuer: "Amazon Web Services Training and Certification",
+      year: "2026",
+      id: "68e62403-3819-4505-9dd2-1bef419d5725",
+      icon: Globe,
+      badgeImage: "/aws.png",
+      credentialUrl: "https://www.credly.com/badges/68e62403-3819-4505-9dd2-1bef419d5725"
+    },
+    {
       name: "Introduction to Cybersecurity",
       issuer: "Cisco Networking Academy",
       year: "2024",
@@ -954,8 +963,16 @@ export default function Portfolio() {
                   whileHover={{ y: -5 }}
                 >
                   <div className="h-full bg-gray-900/30 border border-gray-800 hover:border-cyan-500/50 p-6 rounded-xl transition-all duration-300 group relative overflow-hidden flex flex-col justify-between">
-                    <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                      <cert.icon size={80} />
+                    <div className={`absolute top-0 right-0 p-4 ${cert.badgeImage ? "opacity-80" : "opacity-10 group-hover:opacity-20 transition-opacity"}`}>
+                      {cert.badgeImage ? (
+                        <img
+                          src={cert.badgeImage}
+                          alt="AWS Cloud Practitioner badge"
+                          className="h-20 w-20 object-contain"
+                        />
+                      ) : (
+                        <cert.icon size={80} />
+                      )}
                     </div>
                     <div>
                       <div className="flex justify-between items-start mb-4">
@@ -963,7 +980,7 @@ export default function Portfolio() {
                           <cert.icon size={24} />
                         </div>
                         {cert.year && cert.year !== "–" && (
-                          <span className="px-2.5 py-1 bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 text-xs font-mono rounded-full shadow-[0_0_10px_rgba(0,243,255,0.1)]">
+                          <span className={`relative z-10 px-2.5 py-1 ${cert.badgeImage ? "bg-slate-950 border-orange-400/80 text-orange-200" : "bg-cyan-950/60 border-cyan-500/30 text-cyan-400"} text-xs font-mono rounded-full shadow-[0_0_10px_rgba(0,243,255,0.1)]`}>
                             {cert.year}
                           </span>
                         )}
@@ -973,7 +990,20 @@ export default function Portfolio() {
                     </div>
                     <div className="flex justify-between items-center text-xs font-mono text-gray-600 border-t border-gray-800 pt-4 mt-auto">
                       <span>ID: {cert.id}</span>
-                      <span className="text-cyan-600 group-hover:text-cyan-400 transition-colors">VERIFIED ✓</span>
+                      {cert.credentialUrl ? (
+                        <a
+                          href={cert.credentialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-cyan-600 group-hover:text-cyan-400 transition-colors"
+                          color="yellow"
+                        >
+                          Verify Credential ↗
+                          
+                        </a>
+                      ) : (
+                        <span className="text-cyan-600 group-hover:text-cyan-400 transition-colors">VERIFIED ✓</span>
+                      )}
                     </div>
                   </div>
                 </motion.div>

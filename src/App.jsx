@@ -186,7 +186,55 @@ export default function Portfolio() {
   const [journeyFilter, setJourneyFilter] = useState("Leadership");
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeScreenshotIdx, setActiveScreenshotIdx] = useState(0);
+  const [showAllCertificates, setShowAllCertificates] = useState(false);
   const scrollContainerRef = useRef(null);
+
+  const certificates = [
+    {
+      name: "Introduction to Cybersecurity",
+      issuer: "Cisco Networking Academy",
+      year: "2024",
+      id: "CISCO-CYB-2024",
+      icon: Shield
+    },
+    {
+      name: "AI/ML Engineer – Stage 1",
+      issuer: "SLIIT",
+      year: "2025",
+      id: "SLIIT-AIML-2025",
+      icon: Cpu
+    },
+    {
+      name: "Problem Solving (Basic)",
+      issuer: "HackerRank",
+      year: "2026",
+      id: "HR-PSB-2026",
+      icon: Terminal
+    },
+    {
+      name: "Postman API Expert",
+      issuer: "Postman",
+      year: "–",
+      id: "POSTMAN-API",
+      icon: Globe
+    },
+    {
+      name: "Data Science Foundation",
+      issuer: "Great Learning",
+      year: "–",
+      id: "GL-DSF",
+      icon: Database
+    },
+    {
+      name: "SEO Optimization",
+      issuer: "HubSpot Academy",
+      year: "–",
+      id: "HS-SEO",
+      icon: Code
+    },
+  ];
+
+  const visibleCertificates = showAllCertificates ? certificates : certificates.slice(0, 6);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -401,20 +449,39 @@ export default function Portfolio() {
 
                   <div className="flex flex-wrap justify-center md:justify-start gap-3 sm:gap-4 mb-6 sm:mb-8">
                     {[
-                      { icon: Github, link: "https://github.com/bhagyasandakelum" },
-                      { icon: Linkedin, link: "https://www.linkedin.com/in/bhagyasandakelum/" },
-                      { icon: Mail, link: "mailto:bhagyasandakelum02@gmail.com" },
+                      { icon: Github, link: "https://github.com/bhagyasandakelum", label: "GitHub" },
+                      { icon: Linkedin, link: "https://www.linkedin.com/in/bhagyasandakelum/", label: "LinkedIn" },
+                      { icon: Mail, link: "mailto:bhagyasandakelum02@gmail.com", label: "Email" },
                     ].map((item, index) => (
                       <a
                         key={index}
                         href={item.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2.5 sm:p-3 rounded-lg border border-gray-800 bg-gray-900/50 hover:bg-cyan-900/20 hover:border-cyan-500/50 text-gray-400 hover:text-cyan-400 transition-all duration-300"
+                        title={item.label}
+                        aria-label={item.label}
+                        className="p-2.5 sm:p-3 rounded-lg border border-gray-800 bg-gray-900/50 hover:bg-cyan-900/20 hover:border-cyan-500/50 text-gray-400 hover:text-cyan-400 transition-all duration-300 flex items-center justify-center"
                       >
                         <item.icon size={20} className="sm:w-6 sm:h-6" />
                       </a>
                     ))}
+                    <a
+                      href="https://medium.com/@bhagyasandakelum"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Medium – Personal Articles"
+                      className="px-4 py-2.5 sm:py-3 rounded-lg border border-gray-800 bg-gray-900/50 hover:bg-cyan-900/20 hover:border-cyan-500/50 text-gray-300 hover:text-cyan-400 transition-all duration-300 flex items-center justify-center gap-2 font-mono text-xs sm:text-sm"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        className="w-5 h-5 shrink-0"
+                        aria-hidden="true"
+                      >
+                        <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z" />
+                      </svg>
+                      <span>Medium</span>
+                    </a>
                   </div>
 
                   <div className="flex flex-wrap justify-center md:justify-start gap-3 sm:gap-4 w-full">
@@ -873,55 +940,13 @@ export default function Portfolio() {
             <SectionTitle icon={Award}>Certificates</SectionTitle>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[
-                {
-                  name: "Introduction to Cybersecurity",
-                  issuer: "Cisco Networking Academy",
-                  year: "2024",
-                  id: "CISCO-CYB-2024",
-                  icon: Shield
-                },
-                {
-                  name: "AI/ML Engineer – Stage 1",
-                  issuer: "SLIIT",
-                  year: "2025",
-                  id: "SLIIT-AIML-2025",
-                  icon: Cpu
-                },
-                {
-                  name: "Problem Solving (Basic)",
-                  issuer: "HackerRank",
-                  year: "2026",
-                  id: "HR-PSB-2026",
-                  icon: Terminal
-                },
-                {
-                  name: "Postman API Expert",
-                  issuer: "Postman",
-                  year: "–",
-                  id: "POSTMAN-API",
-                  icon: Globe
-                },
-                {
-                  name: "Data Science Foundation",
-                  issuer: "Great Learning",
-                  year: "–",
-                  id: "GL-DSF",
-                  icon: Database
-                },
-                {
-                  name: "SEO Optimization",
-                  issuer: "HubSpot Academy",
-                  year: "–",
-                  id: "HS-SEO",
-                  icon: Code
-                },
-              ].map((cert, idx) => (
+              {visibleCertificates.map((cert, idx) => (
                 <motion.div
                   key={idx}
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: idx * 0.08 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: (idx % 6) * 0.08 }}
                   whileHover={{ y: -5 }}
                 >
                   <div className="h-full bg-gray-900/30 border border-gray-800 hover:border-cyan-500/50 p-6 rounded-xl transition-all duration-300 group relative overflow-hidden flex flex-col justify-between">
@@ -949,6 +974,26 @@ export default function Portfolio() {
                   </div>
                 </motion.div>
               ))}
+            </div>
+
+            {/* Certificate Action Buttons */}
+            <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mt-10 sm:mt-12">
+              <button
+                onClick={() => setShowAllCertificates((prev) => !prev)}
+                className="w-full sm:w-auto px-6 py-3 bg-cyan-600/10 border border-cyan-500 text-cyan-400 font-mono text-xs sm:text-sm rounded-lg hover:bg-cyan-500 hover:text-black transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(0,243,255,0.1)]"
+              >
+                <Award size={16} />
+                <span>{showAllCertificates ? "Show Top 6 Certificates" : "View All Certificates"}</span>
+              </button>
+              <a
+                href="https://www.credly.com/users/bhagyasandakelum"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-6 py-3 bg-gray-900/50 border border-blue-500/40 text-blue-300 font-mono text-xs sm:text-sm rounded-lg hover:bg-blue-900/30 hover:border-cyan-400 hover:text-cyan-300 transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(59,130,246,0.1)]"
+              >
+                <span>View All Badges on Credly</span>
+                <ExternalLink size={16} />
+              </a>
             </div>
           </div>
         </section>

@@ -466,7 +466,7 @@ export default function Portfolio() {
                       </a>
                     ))}
                     <a
-                      href="https://medium.com/@bhagyasandakelum"
+                      href="https://medium.com/@bhaggyasandakelum"
                       target="_blank"
                       rel="noopener noreferrer"
                       title="Medium – Personal Articles"
@@ -493,7 +493,7 @@ export default function Portfolio() {
                       <span>Contact Me</span>
                     </button>
                     <a
-                      href="https://drive.google.com/file/d/1Md1bVV6XdaCQzzZLLza8BL4ylpVJLjW8/view?usp=sharing"
+                      href="https://drive.google.com/file/d/1roIPz5OjTOPclAwTWbF3FD-j0Jvzigb0/view?usp=sharing"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-5 sm:px-6 py-2.5 sm:py-3 bg-cyan-600/10 border border-cyan-500 text-cyan-400 font-mono text-xs sm:text-sm rounded-lg hover:bg-cyan-500 hover:text-black transition-all duration-300 flex items-center justify-center gap-2 group shadow-sm"
@@ -602,7 +602,7 @@ export default function Portfolio() {
                     screenshots: ["/runsheet.png"],
                     tech: ["Next.js", "TailwindCSS", "Node.js", "Supabase", "Prisma"],
                     github: "https://github.com/bhagyasandakelum/runsheet",
-                    link: "https://run-sheet-eight.vercel.app/",
+                    link: "https://runsheet-event.vercel.app/",
                     image: "/runsheet.png",
                     status: "LIVE",
                     category: "Individual",

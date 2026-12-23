@@ -390,13 +390,13 @@ export default function Portfolio() {
         {/* HERO SECTION */}
         <section
           id="about"
-          className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden"
+          className="min-h-screen flex items-center justify-center px-4 py-10 md:py-0 relative overflow-hidden"
         >
           {/* Subtle grid overlay */}
           <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none"></div>
 
           <div className="max-w-6xl mx-auto w-full z-10">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
 
               {/* Profile Image with Circular Cyber Border */}
               <motion.div
@@ -415,7 +415,7 @@ export default function Portfolio() {
                     <img
                       src="/image.png"
                       alt="Profile"
-                      className="w-full h-full object-cover rounded-full grayscale hover:grayscale-0 transition-all duration-500"
+                      className="w-full h-full object-cover rounded-full md:grayscale md:hover:grayscale-0 transition-all duration-500"
                     />
                   </div>
                 </div>
@@ -574,7 +574,7 @@ export default function Portfolio() {
             <motion.div
               layout
               ref={scrollContainerRef}
-              className={`flex overflow-x-auto gap-8 pb-4 px-4 snap-x snap-mandatory scrollbar-hide ${projectFilter === "Open Source" ? "justify-center items-center overflow-hidden" : ""}`}
+              className={`flex overflow-x-auto gap-4 sm:gap-8 pb-4 px-1 sm:px-4 snap-x snap-mandatory scrollbar-hide ${projectFilter === "Open Source" ? "justify-center items-center overflow-hidden" : ""}`}
               style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
             >
               {projectFilter === "Open Source" ? (
@@ -1155,7 +1155,7 @@ export default function Portfolio() {
                 <CyberBLogo size={80} />
               </div>
 
-              <h2 className="text-4xl md:text-6xl font-bold text-white tracking-tight text-center mb-4">
+              <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white tracking-tight text-center mb-4">
                 Let's <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Connect</span>
               </h2>
               <p className="text-gray-400 text-center max-w-xl leading-relaxed text-sm md:text-base">
@@ -1174,8 +1174,8 @@ export default function Portfolio() {
               transition={{ duration: 0.5, delay: 0.35 }}
               className="flex items-center justify-center gap-2"
             >
-              <div className="h-px flex-1 max-w-24 bg-gradient-to-r from-transparent to-gray-800" />
-              <div className="flex gap-3 px-4">
+              <div className="hidden sm:block h-px flex-1 max-w-24 bg-gradient-to-r from-transparent to-gray-800" />
+              <div className="flex flex-wrap justify-center gap-3 px-2 sm:px-4">
                 {[
                   { icon: Mail, href: "mailto:bhagyasandakelum02@gmail.com", label: "Email" },
                   { icon: Github, href: "https://github.com/bhagyasandakelum", label: "GitHub" },
@@ -1196,7 +1196,7 @@ export default function Portfolio() {
                   </a>
                 ))}
               </div>
-              <div className="h-px flex-1 max-w-24 bg-gradient-to-l from-transparent to-gray-800" />
+              <div className="hidden sm:block h-px flex-1 max-w-24 bg-gradient-to-l from-transparent to-gray-800" />
             </motion.div>
           </div>
         </section>

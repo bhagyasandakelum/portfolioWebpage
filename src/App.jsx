@@ -523,16 +523,20 @@ export default function Portfolio() {
                 <span>JavaScript</span> <Zap size={16} className="text-blue-500" />
                 <span>Java</span> <Zap size={16} className="text-blue-500" />
                 <span>PHP</span> <Zap size={16} className="text-blue-500" />
+                <span>Docker</span> <Zap size={16} className="text-blue-500" />
+                <span>AWS</span> <Zap size={16} className="text-blue-500" />
+                <span>GitHub</span> <Zap size={16} className="text-blue-500" />
                 <span>CSS</span> <Zap size={16} className="text-blue-500" />
                 <span>TailwindCSS</span> <Zap size={16} className="text-blue-500" />
                 <span>React</span> <Zap size={16} className="text-blue-500" />
-                <span>Next</span> <Zap size={16} className="text-blue-500" />
+                <span>NextJS</span> <Zap size={16} className="text-blue-500" />
                 <span>NodeJS</span> <Zap size={16} className="text-blue-500" />
+                <span>React-Native</span> <Zap size={16} className="text-blue-500" />
+                <span>NestJS</span> <Zap size={16} className="text-blue-500" />
                 <span>MongoDB</span> <Zap size={16} className="text-blue-500" />
                 <span>MySQL</span> <Zap size={16} className="text-blue-500" />
-                <span>Docker</span> <Zap size={16} className="text-blue-500" />
-                <span>GitHub</span> <Zap size={16} className="text-blue-500" />
                 <span>Postman</span> <Zap size={16} className="text-blue-500" />
+                <span>FIGMA</span> <Zap size={16} className="text-blue-500" />
                 <span>SQLite</span> <Zap size={16} className="text-blue-500" />
               </div>
             ))}

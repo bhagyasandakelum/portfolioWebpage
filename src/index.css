@@ -9,11 +9,39 @@
 }
 
 @layer base {
+    html {
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+    }
+
     body {
         background-color: var(--color-bg-dark);
         color: #e2e8f0;
         font-family: 'Inter', sans-serif;
         overflow-x: hidden;
+        line-height: 1.6;
+    }
+
+    section[id] {
+        scroll-margin-top: 4rem;
+    }
+
+    button,
+    a,
+    input,
+    textarea,
+    select {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-neon-blue);
+        outline-offset: 3px;
+    }
+
+    ::selection {
+        background: rgba(0, 243, 255, 0.28);
+        color: #cffafe;
     }
 
     /* Custom Scrollbar */
@@ -101,4 +129,19 @@
 
 .animate-glitch {
     animation: glitch 1s infinite alternate-reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

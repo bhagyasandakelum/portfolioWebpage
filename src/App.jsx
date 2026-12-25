@@ -109,6 +109,7 @@ const MatrixRain = () => {
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = canvas.getContext("2d");
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
@@ -151,6 +152,7 @@ const MatrixRain = () => {
     <canvas
       ref={canvasRef}
       className="fixed top-0 left-0 w-full h-full -z-10 opacity-20"
+      aria-hidden="true"
     />
   );
 };
@@ -188,6 +190,8 @@ export default function Portfolio() {
   const [activeScreenshotIdx, setActiveScreenshotIdx] = useState(0);
   const [showAllCertificates, setShowAllCertificates] = useState(false);
   const scrollContainerRef = useRef(null);
+  const modalRef = useRef(null);
+  const closeModalRef = useRef(null);
 
   const certificates = [
     {
@@ -248,10 +252,26 @@ export default function Portfolio() {
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape") setSelectedProject(null);
+      if (e.key === "Tab" && modalRef.current) {
+        const focusable = modalRef.current.querySelectorAll(
+          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     if (selectedProject) {
       document.body.style.overflow = "hidden";
       window.addEventListener("keydown", handleKeyDown);
+      requestAnimationFrame(() => closeModalRef.current?.focus());
     } else {
       document.body.style.overflow = "unset";
     }
@@ -260,6 +280,34 @@ export default function Portfolio() {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [selectedProject]);
+
+  useEffect(() => {
+    const observedSections = ["about", "projects", "education", "certificates", "leadership", "contact"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) setActiveSection(visible[0].target.id);
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: [0.05, 0.25, 0.5] }
+    );
+
+    observedSections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleEscape = (event) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [mobileMenuOpen]);
 
   const scroll = (direction) => {
     if (scrollContainerRef.current) {
@@ -282,7 +330,9 @@ export default function Portfolio() {
   const scrollToSection = (id) => {
     if (id === "blog") {
       const section = sections.find((s) => s.id === id);
-      if (section?.external) window.open(section.external, "_blank");
+      if (section?.external) {
+        window.open(section.external, "_blank", "noopener,noreferrer");
+      }
       return;
     }
     setActiveSection(id);
@@ -295,22 +345,24 @@ export default function Portfolio() {
       <MatrixRain />
 
       {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-black/80 backdrop-blur-md border-b border-blue-900/30 z-50">
+      <nav aria-label="Primary navigation" className="fixed top-0 w-full bg-black/80 backdrop-blur-md border-b border-blue-900/30 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            <motion.div
+            <motion.button
+              type="button"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="flex items-center gap-3 cursor-pointer group"
+              className="flex items-center gap-3 cursor-pointer group rounded-md"
               onClick={() => scrollToSection("about")}
               title="Bhagya Sandakelum – Cybersecurity & Development"
+              aria-label="Go to home section"
             >
               <CyberBLogo size={38} />
               <div className="hidden sm:flex flex-col leading-tight">
                 <span className="text-sm font-bold font-mono text-white tracking-wide">bhagya</span>
                 <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-[0.2em] leading-none">Security · Dev</span>
               </div>
-            </motion.div>
+            </motion.button>
 
             {/* Desktop Nav */}
             <div className="hidden md:flex space-x-1">
@@ -340,7 +392,10 @@ export default function Portfolio() {
             {/* Mobile Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 text-cyan-400 hover:bg-blue-900/20 rounded-lg"
+              className="md:hidden min-w-11 min-h-11 p-2 text-cyan-400 hover:bg-blue-900/20 rounded-lg"
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -354,6 +409,7 @@ export default function Portfolio() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
+              id="mobile-navigation"
               className="md:hidden bg-black border-t border-blue-900/30 overflow-hidden"
             >
               <div className="px-2 pt-2 pb-3 space-y-1">
@@ -401,9 +457,6 @@ export default function Portfolio() {
           id="about"
           className="min-h-screen flex items-center justify-center px-4 py-10 md:py-0 relative overflow-hidden"
         >
-          {/* Subtle grid overlay */}
-          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none"></div>
-
           <div className="max-w-6xl mx-auto w-full z-10">
             <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
 
@@ -423,8 +476,9 @@ export default function Portfolio() {
                   <div className="absolute inset-0 rounded-full bg-black p-1 overflow-hidden border-2 border-cyan-500 shadow-[0_0_30px_rgba(0,243,255,0.2)]">
                     <img
                       src="/image.png"
-                      alt="Profile"
+                      alt="Bhagya Sandakelum wearing a suit"
                       className="w-full h-full object-cover rounded-full md:grayscale md:hover:grayscale-0 transition-all duration-500"
+                      fetchPriority="high"
                     />
                   </div>
                 </div>
@@ -479,6 +533,7 @@ export default function Portfolio() {
                       target="_blank"
                       rel="noopener noreferrer"
                       title="Medium – Personal Articles"
+                      aria-label="Read Bhagya Sandakelum's articles on Medium"
                       className="px-4 py-2.5 sm:py-3 rounded-lg border border-gray-800 bg-gray-900/50 hover:bg-cyan-900/20 hover:border-cyan-500/50 text-gray-300 hover:text-cyan-400 transition-all duration-300 flex items-center justify-center gap-2 font-mono text-xs sm:text-sm"
                     >
                       <svg
@@ -523,9 +578,9 @@ export default function Portfolio() {
 
 
         {/* SKILLS TICKER (Visual Filler) */}
-        <section id="skills" className="py-10 bg-blue-900/10 border-y border-blue-900/30 overflow-hidden relative">
+        <section id="skills" aria-label="Technical skills" className="py-10 bg-blue-900/10 border-y border-blue-900/30 overflow-hidden relative">
           <div className="absolute inset-0 bg-blue-900/5 backdrop-blur-sm z-0"></div>
-          <div className="flex animate-[scroll_20s_linear_infinite] gap-12 whitespace-nowrap relative z-10 items-center">
+          <div aria-hidden="true" className="flex animate-[scroll_20s_linear_infinite] gap-12 whitespace-nowrap relative z-10 items-center">
             {[...Array(2)].map((_, i) => (
               <div key={i} className="flex gap-12 text-cyan-500/50 font-mono text-xl font-bold uppercase tracking-widest">
                 <span>Python</span> <Zap size={16} className="text-blue-500" />
@@ -555,7 +610,7 @@ export default function Portfolio() {
 
 
         {/* PROJECTS */}
-        <section id="projects" className="min-h-screen py-20 px-4 relative">
+        <section id="projects" className="min-h-screen py-20 px-4 relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
           <div className="absolute bottom-0 right-0 w-96 h-96 bg-cyan-900/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -746,10 +801,6 @@ export default function Portfolio() {
                   .map((project, idx) => (
                     <CyberCard
                       key={idx}
-                      onClick={() => {
-                        setSelectedProject(project);
-                        setActiveScreenshotIdx(0);
-                      }}
                       className={`w-[85vw] max-w-[340px] sm:w-[360px] md:w-[400px] h-auto min-h-[540px] md:min-h-[580px] snap-center group p-0 bg-gray-900/20 flex flex-col shrink-0 overflow-hidden cursor-pointer hover:border-cyan-400/60 transition-all ${project.featured ? "border-cyan-500/50 shadow-[0_0_20px_rgba(0,243,255,0.12)]" : "border-gray-800"}`}
                     >
                       <div className="relative h-48 sm:h-56 overflow-hidden border-b border-gray-800 shrink-0">
@@ -764,6 +815,8 @@ export default function Portfolio() {
                           src={project.image}
                           alt={project.title}
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                          loading="lazy"
+                          decoding="async"
                         />
                         <div className="absolute bottom-2 right-2 bg-black/80 px-2 py-1 text-xs font-mono text-cyan-400 border border-cyan-500/30 z-20">
                           STATUS: {project.status}
@@ -812,6 +865,18 @@ export default function Portfolio() {
                           </div>
 
                           <div className="flex flex-wrap gap-3">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSelectedProject(project);
+                                setActiveScreenshotIdx(0);
+                              }}
+                              className="flex w-full justify-center items-center gap-2 min-h-11 text-sm font-bold text-cyan-400 hover:text-cyan-200 transition-colors uppercase tracking-widest border border-cyan-500/40 hover:border-cyan-400 px-3 py-2 rounded-lg bg-cyan-950/30"
+                              aria-label={`View details for ${project.title}`}
+                            >
+                              <Maximize2 size={18} className="shrink-0" />
+                              <span>View Details</span>
+                            </button>
                             {project.github && (
                               <a
                                 href={project.github}
@@ -869,14 +934,14 @@ export default function Portfolio() {
             <div className="flex justify-center gap-6 mt-8">
               <button
                 onClick={() => scroll("left")}
-                className="p-4 rounded-full border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/20 hover:border-cyan-500 transition-all shadow-[0_0_10px_rgba(0,243,255,0.1)] hover:shadow-[0_0_20px_rgba(0,243,255,0.3)] group"
+                className="p-4 min-w-12 min-h-12 rounded-full border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/20 hover:border-cyan-500 transition-all shadow-[0_0_10px_rgba(0,243,255,0.1)] hover:shadow-[0_0_20px_rgba(0,243,255,0.3)] group"
                 aria-label="Scroll left"
               >
                 <ChevronLeft size={24} className="group-hover:-translate-x-1 transition-transform" />
               </button>
               <button
                 onClick={() => scroll("right")}
-                className="p-4 rounded-full border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/20 hover:border-cyan-500 transition-all shadow-[0_0_10px_rgba(0,243,255,0.1)] hover:shadow-[0_0_20px_rgba(0,243,255,0.3)] group"
+                className="p-4 min-w-12 min-h-12 rounded-full border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/20 hover:border-cyan-500 transition-all shadow-[0_0_10px_rgba(0,243,255,0.1)] hover:shadow-[0_0_20px_rgba(0,243,255,0.3)] group"
                 aria-label="Scroll right"
               >
                 <ChevronRight size={24} className="group-hover:translate-x-1 transition-transform" />
@@ -967,8 +1032,10 @@ export default function Portfolio() {
                       {cert.badgeImage ? (
                         <img
                           src={cert.badgeImage}
-                          alt="AWS Cloud Practitioner badge"
+                          alt={`${cert.name} digital badge`}
                           className="h-20 w-20 object-contain"
+                          loading="lazy"
+                          decoding="async"
                         />
                       ) : (
                         <cert.icon size={80} />
@@ -1033,7 +1100,7 @@ export default function Portfolio() {
         </section>
 
         {/* LEADERSHIP & VOLUNTEER (JOURNEY) */}
-        <section id="leadership" className="min-h-screen py-20 px-4 relative">
+        <section id="leadership" className="min-h-screen py-20 px-4 relative overflow-hidden">
           <div className="absolute top-1/3 left-0 w-96 h-96 bg-blue-900/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="max-w-6xl mx-auto relative z-10">
@@ -1213,16 +1280,17 @@ export default function Portfolio() {
                   { icon: Twitter, href: "https://x.com/bhagyslive", label: "X / Twitter" },
                   { icon: Instagram, href: "https://www.instagram.com/bhagyaslive/", label: "Instagram" },
                   { icon: Facebook, href: "https://www.facebook.com/bhagyaslive/", label: "Facebook" },
-                ].map(({ icon: Icon, href, label }) => (
+                ].map((item) => (
                   <a
-                    key={label}
-                    href={href}
+                    key={item.label}
+                    href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    title={label}
-                    className="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-800 text-gray-600 hover:text-cyan-400 hover:border-cyan-500/50 hover:bg-cyan-950/20 transition-all duration-200"
+                    title={item.label}
+                    aria-label={item.label}
+                    className="w-11 h-11 flex items-center justify-center rounded-lg border border-gray-800 text-gray-400 hover:text-cyan-400 hover:border-cyan-500/50 hover:bg-cyan-950/20 transition-all duration-200"
                   >
-                    <Icon size={18} />
+                    <item.icon size={18} aria-hidden="true" />
                   </a>
                 ))}
               </div>
@@ -1244,11 +1312,11 @@ export default function Portfolio() {
             {/* Brand */}
             <div className="flex items-center gap-3">
               <CyberBLogo size={28} />
-              <span className="text-xs font-mono text-gray-600 uppercase tracking-widest">Bhagya Sandakelum</span>
+              <span className="text-xs font-mono text-gray-400 uppercase tracking-widest">Bhagya Sandakelum</span>
             </div>
             {/* Copyright */}
-            <p className="text-gray-700 font-mono text-xs">
-              © 2026 · All rights reserved · <span className="text-cyan-800">System Secure</span>
+            <p className="text-gray-400 font-mono text-xs">
+              © 2026 · All rights reserved · <span className="text-cyan-400">System Secure</span>
             </p>
             {/* Nav links */}
             <div className="flex gap-4">
@@ -1256,7 +1324,7 @@ export default function Portfolio() {
                 <button
                   key={item}
                   onClick={() => scrollToSection(item.toLowerCase())}
-                  className="text-xs font-mono text-gray-700 hover:text-cyan-500 transition-colors uppercase tracking-wider"
+                  className="text-xs min-h-11 px-2 inline-flex items-center font-mono text-gray-400 hover:text-cyan-400 transition-colors uppercase tracking-wider"
                 >
                   {item}
                 </button>
@@ -1277,6 +1345,10 @@ export default function Portfolio() {
             />
 
             <motion.div
+              ref={modalRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -1304,11 +1376,12 @@ export default function Portfolio() {
                       </span>
                     )}
                   </div>
-                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-white font-mono tracking-tight leading-snug">
+                  <h3 id="project-modal-title" className="text-lg sm:text-xl md:text-2xl font-bold text-white font-mono tracking-tight leading-snug">
                     {selectedProject.title}
                   </h3>
                 </div>
                 <button
+                  ref={closeModalRef}
                   onClick={() => setSelectedProject(null)}
                   className="p-1.5 sm:p-2 rounded-lg bg-gray-900/90 hover:bg-cyan-950/60 text-gray-400 hover:text-cyan-400 border border-gray-800 hover:border-cyan-500/60 transition-colors shrink-0"
                   aria-label="Close modal"
@@ -1330,6 +1403,8 @@ export default function Portfolio() {
                       }
                       alt={selectedProject.title}
                       className="w-full h-full object-cover object-center"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
 
@@ -1342,6 +1417,8 @@ export default function Portfolio() {
                           <button
                             key={sIdx}
                             onClick={() => setActiveScreenshotIdx(sIdx)}
+                            aria-label={`Show screenshot ${sIdx + 1} of ${selectedProject.title}`}
+                            aria-pressed={activeScreenshotIdx === sIdx}
                             className={`relative h-12 w-20 sm:h-16 sm:w-28 rounded-lg overflow-hidden border-2 transition-all ${activeScreenshotIdx === sIdx
                               ? "border-cyan-400 scale-105 shadow-[0_0_12px_rgba(0,243,255,0.4)] ring-1 ring-cyan-400"
                               : "border-gray-800 opacity-60 hover:opacity-100"
